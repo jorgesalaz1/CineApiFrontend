@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 35px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-family: Arial, sans-serif;
+}
+
+.page-info h1 {
+  margin: 0 0 6px;
+  color: #111827;
+  font-size: 22px;
+}
+
+.page-info p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.admin-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f5bd4f;
+  color: #111827;
+  font-weight: bold;
+}
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-info strong {
+  color: #111827;
+  font-size: 12px;
+}
+
+.admin-info span {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .topbar-actions {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}

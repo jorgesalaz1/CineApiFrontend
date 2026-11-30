@@ -40,3 +40,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Archivos de entorno locales
+.env
+.env.*
+!.env.example
+
+# Credenciales y certificados
+*.pfx
+*.key

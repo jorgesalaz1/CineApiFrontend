@@ -1,0 +1,41 @@
+<div class ="cartelera-container">
+    <h2>Cartelera de cine</h2>
+    <div class="filtro-fecha">
+        <label for="fecha">Seleccionar Fecha</label>
+        <input
+            type="date"
+            id="fecha"
+            [(ngModel)]="fechaSeleccionada"
+            (change)="cargarFuncionesPorFecha()" 
+        />
+    </div>
+    <div class="funciones-container">
+
+        <div *ngFor="let pelicula of peliculasAgrupadas" class="function-card">
+            <img 
+                [src]="obtenerPoster(pelicula.nombre)"
+                [alt]="pelicula.nombre"
+                class="poster-pelicula" 
+            />
+            <h3>{{pelicula.nombre}}</h3>
+            <p>
+                <strong>
+                    Salas:
+                </strong>
+                {{pelicula.sala}}
+            </p>
+            <div class="horarios">
+                <strong>Horarios Disponibles</strong>
+                <div class="lista-horarios">
+                    <span *ngFor="let horario of pelicula.horarios" type="button" class="btn-horario"
+                          (click)="seleccionarHorario(horario.idFuncion)">{{horario.horaInicio}}</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div>
+            <p *ngIf="peliculasAgrupadas.length === 0 && fechaSeleccionada">No existen funciones programadas para esta fecha.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="form-card">
+    <h3>Editar Pelicula</h3>
+    <ng-container *ngIf="mensajeExito; else mostrarError">
+        <div class="success-message">{{mensajeExito}}</div>
+    </ng-container>
+    
+    <ng-template  #mostrarError>
+        <div  class="error-message" *ngIf="mensajeError">{{mensajeError}}</div>
+    </ng-template>
+    
+        <form #formPelicula="ngForm" (ngSubmit)="actualizarPelicula(formPelicula)">
+        <div class="form-group">
+            <label>Nombre de la pelicla</label>
+            <input id="nombre" 
+                    type="text"
+                    name="nombre"
+                    placeholder="Escriba el nombre de la pelicula" 
+                    [(ngModel)] ="pelicula.nombre"
+                    #nombre="ngModel"
+                    required
+            />
+            <small class="validation-error" *ngIf="nombre.invalid && nombre.touched">El nombre de la película es obligatorio.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="duracion">Duración (minutos)</label>
+            <input
+                id="duracion"
+                name="duracion"
+                type="number"
+                placeholder="Ej. 120"
+                [(ngModel)] ="pelicula.duracion"
+                #duracion="ngModel"
+                min="1"
+                required
+            />
+            <small class="validation-error" *ngIf="duracion.invalid && duracion.touched">Ingrese una duracion validad mayor que cero</small>
+        </div>
+
+        <div class="form-group">
+            <label for="etiqueta">Etiqueta</label>
+            <select id="estado"  name="estado" [(ngModel)]="pelicula.estado" required>
+                <option value="true">Activa</option>
+                <option value="false">Inactiva</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-cancel">Cancelar</button>
+            <button type="submit" 
+                    class="btn-save" 
+                    [disabled]="guardando"
+            >
+                {{guardando ? "guardando..." : "Guardar Pelicula"}}
+            </button>
+        </div>
+
+    </form>
+</div>

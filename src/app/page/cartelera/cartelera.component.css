@@ -1,0 +1,173 @@
+
+.cartelera-container {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+
+.cartelera-container h2 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  border-left: 5px solid #e11d48;
+  padding-left: 15px;
+}
+
+
+.filtro-fecha {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.filtro-fecha label {
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.filtro-fecha input {
+  padding: 12px 16px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #ffffff;
+  outline: none;
+}
+
+.filtro-fecha input:focus {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+}
+
+/* Contenedor de tarjetas */
+.funciones-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+/* Tarjetas */
+.function-card {
+  background: linear-gradient(145deg, #1e293b, #172033);
+  border: 1px solid #334155;
+  border-radius: 15px;
+  padding: 25px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.function-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #e11d48;
+}
+
+.function-card:hover {
+  transform: translateY(-6px);
+  border-color: #e11d48;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Nombre de película */
+.function-card h3 {
+  color: #fb7185;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Sala */
+.function-card p {
+  color: #cbd5e1;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+/* Horarios */
+.horarios {
+  margin-top: 22px;
+  color: #cbd5e1;
+}
+
+.lista-horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lista-horarios span {
+  background: #be123c;
+  color: #ffffff;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.lista-horarios span:hover {
+  background: #e11d48;
+  transform: scale(1.05);
+}
+
+/* Mensaje sin funciones */
+.funciones-container > div > p {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+
+@media (max-width: 600px) {
+  .cartelera-container {
+    padding: 18px;
+  }
+
+  .cartelera-container h2 {
+    font-size: 24px;
+  }
+
+  .filtro-fecha {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .funciones-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.poster-pelicula {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  background: #0f172a;
+}
+
+.btn-horario {
+  background: #be123c;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-horario:hover {
+  background: #e11d48;
+  transform: scale(1.05);
+}

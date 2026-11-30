@@ -1,0 +1,84 @@
+<section class="peliculas-page">
+    <div class="page-header">
+        <div class="page-title">
+            <h2>🎞️ Peliculas</h2>
+            <p>Gestiona el catálogo de películas del sistema.</p>
+        </div>
+
+        <button class="btn-add" type="button" routerLink="/crearPelicula">
+            <span>+</span>
+            Agregar Pelicula
+        </button>
+    </div>
+
+
+    <div class="catalog-card">
+        <div class="catalog-toolbar">
+            <input type="text" placeholder="Buscar peliculas por titulo..." 
+                   aria-label="Buscar peliculas por titulo"
+                   [(ngModel)]="terminoBusqueda"
+                   (input)="buscarPorNombre()"/>
+            <span class="total-movies">Total: {{peliculas.length}} peliculas</span>
+        </div>
+
+        <div>
+            <input type="date" [(ngModel)]="fechaSeleccionada" required aria-label="Fecha de publicacion">
+            <button type="button" routerLink="/peliculaPorFecha" [queryParams]="{fechaPub: fechaSeleccionada}" [disabled]="!fechaSeleccionada">
+                     Buscar por fecha
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Poster</th>
+                        <th>Nombre</th>
+                        <th>Duración</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="cargando">
+                        <td colspan="5">Cargando Peliculas.....</td>
+                    </tr>
+                    <tr *ngIf="!cargando && error">
+                        <td colspan="6">{{error}}</td>
+                    </tr>
+                    <tr *ngIf="!cargando && mensajeBusqueda">
+                        <td colspan="5" class="empty-message">{{mensajeBusqueda}}</td>
+                    </tr>
+                    <tr *ngIf="!cargando && mensajeError">
+                        <td colspan="5" class="empty-message">{{mensajeError}}</td>
+                    </tr>
+                    <tr *ngFor="let pelicula of peliculas">
+                        <td>
+                            <img
+                                class="movie-poster"
+                                [src]="obtenerPoster(pelicula.nombre)"
+                                [alt]="'Poster de' + pelicula.nombre"
+                            />                            
+                        </td>
+                        <td>{{pelicula.nombre}}</td>
+                        <td>{{pelicula.duracion}} min</td>
+                        <td>
+                            <span>
+                                {{pelicula.estado ? 'Activa': 'Inactiva'}}
+                            </span>
+                        </td>
+                        <td>
+                            <button type="button" class="btn-edit" [routerLink]="['/editarPelicula', pelicula.idPelicula]">
+                                ✏️Editar
+                            </button>
+
+                            <button type="button" class="btn-delete" (click)="eliminarPelicula(pelicula.idPelicula)">
+                                🗑️  Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

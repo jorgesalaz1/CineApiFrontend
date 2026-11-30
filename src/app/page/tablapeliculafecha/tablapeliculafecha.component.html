@@ -1,0 +1,50 @@
+<section class="fecha-page">
+    <div class="page-header">
+        <span class="section-label">CONSULTAS</span>
+        <h2>📅 Películas por fecha de publicación</h2>
+        <p>Consulta las películas disponibles según su fecha de publicación.</p>
+    </div>
+    
+    <div class="results-card" *ngIf="peliculaFecha.length >0">
+        <div class="results-header">
+            <div>
+                <h3>Resultados de busqueas</h3>
+                <p>Películas encontradas para la fecha seleccionada.</p>
+            </div>
+            <span class="total-results">
+                {{ peliculaFecha.length }}
+                {{ peliculaFecha.length === 1 ? 'película encontrada' : 'películas encontradas' }}
+            </span>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Fecha de publicación</th>
+                        <th>Fecha de finalizacin</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let pelicula  of peliculaFecha"  class="date-results">
+                        <td>🎬 {{ pelicula.nombre }}</td>
+                        <td>{{ pelicula.fechaInicio | date:'dd/MM/yyyy' }}</td>
+                        <td>{{ pelicula.fechaFin | date:'dd/MM/yyyy' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="message-card loading"  *ngIf="cargando">
+        <span class="message-icon">⏳</span>
+        <p>Buscando peliculas...</p>
+    </div>
+
+    <div class="message-card empty" *ngIf="!cargando && peliculaFecha.length===0 && mensajeError">
+        <span class="message-icon">🎞️</span>
+        <h3>No se encontraron películas</h3>
+        <p class="mensaje-error">{{mensajeError}}</p>
+    </div>
+
+</section>

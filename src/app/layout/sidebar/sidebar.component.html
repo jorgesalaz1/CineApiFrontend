@@ -1,0 +1,46 @@
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand-icon">
+            🎬
+        </span>
+        <h2>
+            CINEFILO
+        </h2>
+    </div>
+
+    <div class="menu-title">
+        MENU PRINCIPAL
+    </div>
+    <nav class="menu">
+        <a routerLink="/dashboard" 
+                        routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                        class="menu-item ">
+            <span>⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a routerLink="/peliculas"  routerLinkActive="active" class="menu-item">
+            <span class="icon">🎞</span>
+            <span>Peliculas</span>
+        </a>
+
+        <a routerLink="/salas" routerLinkActive="active" class="menu-item">
+            <span class="icon">▣</span>
+            <span>Salas</span>
+        </a>
+
+        <a routerLink="/cartelera" routerLinkActive="active" class="menu-item">
+            <span class="icon">▦</span>
+            <span>Cartelera</span>
+        </a>
+
+    </nav>
+     <div class="sidebar-footer">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong>Administrador</strong>
+                <small>Gestion de cine</small>
+            </div>
+        </div>
+
+</aside>

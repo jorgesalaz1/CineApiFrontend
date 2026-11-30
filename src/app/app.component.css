@@ -1,0 +1,26 @@
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f3f4f6;
+}
+
+.content-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.main-content {
+  padding: 35px;
+  font-family: Arial, sans-serif;
+  color: #111827;
+}
+
+.main-content h2 {
+  margin-top: 0;
+  font-size: 26px;
+}
+
+.main-content p {
+  color: #6b7280;
+}

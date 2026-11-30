@@ -1,0 +1,157 @@
+.fecha-page {
+    padding: 30px;
+    min-height: 100%;
+    background: #f5f7fb;
+    color: #263247;
+}
+
+/* Encabezado */
+.page-header {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.page-header h2 {
+    color: #172554;
+    font-size: 26px;
+    margin: 8px 0;
+    font-weight: 700;
+}
+
+.page-header p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Tarjeta de resultados */
+.results-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.results-header h3 {
+    color: #263247;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.results-header p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.total-results {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Tabla */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 15px;
+}
+
+td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 13px;
+    color: #475569;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+.movie-name {
+    font-weight: 600;
+    color: #263247;
+}
+
+/* Mensajes */
+.message-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 45px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.message-icon {
+    font-size: 35px;
+}
+
+.message-card h3 {
+    color: #334155;
+    font-size: 18px;
+    margin: 12px 0 8px;
+}
+
+.message-card p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.loading p {
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .fecha-page {
+        padding: 16px;
+    }
+
+    .results-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-header h2 {
+        font-size: 21px;
+    }
+}

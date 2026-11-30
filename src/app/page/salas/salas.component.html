@@ -1,0 +1,32 @@
+<section class="salas-page">
+    <div class="page-header">
+        <span class="section-label">GESTION DE SALAS</span>
+        <h2> 🎬 Consulta de salas</h2>
+        <p>Busca una sala por su nombre y consulta su disponibilidad</p>
+    </div>
+
+    <div class="search-card">
+        <h3>Buscar sala</h3>
+        <div class="search-form">
+            <input
+                type="text"
+                name="nombreSala"
+                [(ngModel)]="nombreSala"
+                placeholder="Ingrese el nombre de la sala..."
+                (keyup.enter)="buscarSalaPorNombre()"
+            />
+            <button type="button" (click)="buscarSalaPorNombre()" [disabled]="cargando"> 
+                {{cargando ? 'buscando': 'buscar sala'}}
+            </button>
+        </div>
+    </div>
+    <p class="mensaje-error" *ngIf="mensajeError">{{mensajeError}}</p>
+    <div class="resultado-card" *ngIf="resultadoBusqueda">
+        <span class="resultado-icon">🎞️</span>
+        <div>
+            <h3>Resultado de la busqueda</h3>
+            <p>{{resultadoBusqueda}}</p>
+        </div>
+    </div>
+
+</section>
